@@ -11,19 +11,37 @@ export async function GET(request: NextRequest) {
       : "/";
 
   if (!code) {
+    console.error("OAuth callback did not include an authorization code", {
+      error: searchParams.get("error"),
+      errorDescription: searchParams.get("error_description"),
+    });
+
     return NextResponse.redirect(
       new URL("/login?error=auth_callback_failed", origin),
     );
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
 
-  if (error) {
+    if (error) {
+      console.error("Supabase OAuth code exchange failed", error.message);
+
+      return NextResponse.redirect(
+        new URL("/login?error=auth_callback_failed", origin),
+      );
+    }
+
+    return NextResponse.redirect(new URL(next, origin));
+  } catch (error) {
+    console.error(
+      "Unexpected error while handling OAuth callback",
+      error instanceof Error ? error.message : "Unknown callback error",
+    );
+
     return NextResponse.redirect(
       new URL("/login?error=auth_callback_failed", origin),
     );
   }
-
-  return NextResponse.redirect(new URL(next, origin));
 }
