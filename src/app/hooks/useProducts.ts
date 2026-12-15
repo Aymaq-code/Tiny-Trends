@@ -8,7 +8,7 @@ export function useProducts() {
     data: allProducts = [],
     refetch,
   } = useQuery({
-    queryKey: ["products"],
+    queryKey: ["products", "all"],
     queryFn: getProducts,
   });
 

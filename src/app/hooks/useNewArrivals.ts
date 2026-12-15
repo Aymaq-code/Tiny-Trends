@@ -10,7 +10,7 @@ export function useNewProducts() {
     error,
     refetch,
   } = useQuery({
-    queryKey: ["products"],
+    queryKey: ["products", "new-arrivals"],
     queryFn: getNewArrivalsProducts,
   });
   return { isLoading, error, newArrivalProducts, refetch };
