@@ -1,0 +1,45 @@
+.auth_btn_container {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.auth_btn_container button {
+  opacity: 0;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateX(-5px) scale(0.96);
+  transition:
+    opacity 180ms ease,
+    max-width 220ms ease,
+    margin-left 220ms ease,
+    transform 180ms ease;
+}
+
+.auth_btn_container:hover button,
+.auth_btn_container:focus-within button {
+  opacity: 1;
+  max-width: 110px;
+  margin-left: 10px;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+@media (hover: none) {
+  .auth_btn_container button {
+    opacity: 1;
+    max-width: 110px;
+    margin-left: 10px;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth_btn_container button {
+    transition: none;
+  }
+}

@@ -1,0 +1,90 @@
+/* Cart left side styles*/
+.cart_left_side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar_section {
+  min-height: 222px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 12px 16px;
+}
+
+.mini_titile h3 {
+  font-size: var(--font-md);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.coupon_code {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 60%;
+  margin-top: 1.2rem;
+}
+.coupon_code input {
+  all: unset;
+  background: #e5e7eb;
+  border: 2px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  padding: 10px 15px;
+}
+
+.coupon_code input:focus {
+  border: 2px solid var(--color-primary);
+}
+.coupon_code button,
+.payment_methods button {
+  all: unset;
+  padding: 10px 0;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--gradient-button);
+  color: var(--color-button-text);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.coupon_code button:hover,
+.payment_methods button:hover {
+  background: var(--gradient-button-hover);
+}
+
+/*Order summery*/
+.order_summery {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 60%;
+  margin-top: 1rem;
+}
+
+.order_summery p {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-xs);
+}
+
+.order_summery p span:nth-child(2) {
+  font-weight: 600;
+}
+
+/* Order summery*/
+.payment_methods {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 60%;
+  margin-top: 1.2rem;
+}
+
+.payment_methods_icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

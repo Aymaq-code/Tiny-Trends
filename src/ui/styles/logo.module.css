@@ -1,0 +1,41 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-cart);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.logo svg {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  transform: rotate(-12deg);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-normal);
+}
+
+.logo span {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  transition: color var(--transition-fast);
+}
+
+.logo:hover,
+.logo:focus-visible {
+  color: var(--color-cart-hover);
+}
+
+.logo:hover svg,
+.logo:focus-visible svg {
+  transform: rotate(-5deg) scale(1.04);
+}
+
+.logo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}

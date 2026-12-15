@@ -1,0 +1,71 @@
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+
+  width: min(320px, 85vw);
+  min-height: 100vh;
+
+  padding: 80px 25px 30px;
+
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+
+  z-index: 1000;
+
+  /* Hidden state */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateX(30px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+
+  padding: 20px 0;
+}
+
+.menu ul li a {
+  display: block;
+
+  color: var(--color-heading);
+  font-size: var(--font-sm);
+  font-weight: 600;
+
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.menu ul li a:hover {
+  color: var(--color-cart);
+  transform: translateX(5px);
+}
+
+/* Open state */
+
+.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateX(0);
+}
+
+/* Responsive */
+
+@media screen and (min-width: 787px) {
+  .menu {
+    display: block;
+  }
+}

@@ -1,0 +1,58 @@
+/* Left Overlay Text */
+.carousel_overlay {
+  position: absolute;
+  z-index: 2;
+  top: clamp(0px, 5vh, 0px);
+  left: clamp(0px, 3vw, 0px);
+  width: min(30%, 300px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.carousel_overlay span {
+  font-size: var(--font-4xs);
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.carousel_overlay h2 {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-heading);
+}
+
+.carousel_overlay p {
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  color: var(--color-text);
+  margin-top: 10px;
+}
+
+.overlay_text_content {
+  display: flex;
+  flex-direction: column;
+  animation: slideFadeIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@media (max-width: 768px) {
+  .carousel_overlay {
+    top: 12px;
+    left: 5%;
+    width: 90%;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .carousel_overlay h2 {
+    font-size: clamp(22px, 6vw, 28px);
+  }
+
+  .carousel_overlay p {
+    max-width: 420px;
+    margin-top: 4px;
+  }
+}

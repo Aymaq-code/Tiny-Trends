@@ -1,0 +1,29 @@
+.next_season {
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+  display: flex;
+  justify-content: space-between;
+  gap: 0;
+
+  background: var(--gradient-label);
+}
+
+/*Responsive styles*/
+
+@media (max-width: 900px) {
+  .next_season {
+    flex-direction: column;
+    min-height: auto;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .next_season {
+    flex-direction: column;
+    margin: 3.5rem 0;
+  }
+}

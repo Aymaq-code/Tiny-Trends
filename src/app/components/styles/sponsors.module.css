@@ -1,0 +1,225 @@
+.sponsors {
+  width: 100%;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
+  overflow: hidden;
+
+  background: var(--gradient-label);
+
+  /* background: linear-gradient(135deg, #fdf7f0 0%, #f4b8a8 100%); */
+
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   BRAND GRID
+========================= */
+
+.sponsors__container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 3rem;
+}
+
+/* =========================
+   BRAND ITEM
+========================= */
+
+.sponsor_item {
+  position: relative;
+  min-height: 125px;
+  width: 250px;
+  padding: 20px 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.sponsor_index {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.sponsor_wordmark {
+  color: var(--color-text);
+  font-size: var(--font-lg);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.sponsor_dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  opacity: 0.45;
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease;
+}
+
+/* Hover */
+
+@media (hover: hover) {
+  .sponsor_item:hover {
+    transform: translateY(-6px);
+    background: var(--bg-surface);
+    border-color: rgb(223 118 110 / 35%);
+    box-shadow: var(--shadow-md);
+  }
+
+  .sponsor_item:hover .sponsor_wordmark {
+    color: var(--accent-deep);
+    transform: scale(1.04);
+  }
+
+  .sponsor_item:hover .sponsor_dot {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.sponsors__footer {
+  width: min(100%, 350px);
+  margin-top: clamp(2rem, 4vw, 3rem);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sponsors__footer p {
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.sponsor_reveal {
+  display: flex;
+}
+
+.sponsor_reveal > .sponsor_item {
+  flex: 1;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .sponsors__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sponsor_item {
+    min-height: 115px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 550px) {
+  .sponsors {
+    margin: 3.5rem 0;
+    padding: 2.5rem 1rem;
+    border-radius: 22px;
+  }
+
+  .sponsors__container {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sponsor_item {
+    min-height: 105px;
+    padding: 18px 8px;
+    border-radius: 15px;
+  }
+
+  .sponsor_wordmark {
+    font-size: clamp(0.95rem, 4vw, 1.25rem);
+  }
+
+  .sponsors__footer {
+    margin-top: 2rem;
+    gap: 8px;
+  }
+
+  .sponsors__footer p {
+    font-size: 0.55rem;
+    letter-spacing: 0.09em;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 340px) {
+  .sponsors {
+    padding: 2rem 0.75rem;
+  }
+
+  .sponsor_item {
+    min-height: 90px;
+  }
+
+  .sponsor_index {
+    top: 8px;
+    left: 9px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor_item,
+  .sponsor_wordmark,
+  .sponsor_dot {
+    transition: none;
+  }
+}

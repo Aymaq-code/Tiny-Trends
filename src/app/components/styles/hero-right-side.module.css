@@ -1,0 +1,222 @@
+.hero_right {
+  position: relative;
+  width: 100%;
+}
+
+/* --- NEW ANIMATION --- */
+@keyframes zoomFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* -------------------- */
+
+.hero_image_frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  max-height: 600px;
+  overflow: hidden;
+  border: 8px solid var(--color-border);
+  border-radius: 50% 50% 28px 28px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  margin: 0 auto;
+  /* Animation */
+  opacity: 0;
+  animation: zoomFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.35s;
+}
+
+.hero_image {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 25px 0 0 0;
+}
+
+.hero_sticker {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  right: 9%;
+  display: grid;
+  place-content: center;
+  width: clamp(56px, 15vw, 84px);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: clamp(0.55rem, 1.8vw, 0.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(9deg);
+}
+
+.hero_floating_note {
+  position: absolute;
+  z-index: 2;
+  right: -12px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 20px);
+  padding: 14px 19px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+
+  /* Float loop animation */
+  animation: note-float 4.2s ease-in-out infinite;
+
+  /* Initial Load animation */
+  opacity: 0;
+  animation:
+    slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s,
+    note-float 4.2s ease-in-out infinite 1.6s; /* Delay the hover float until after it loads */
+}
+
+.hero_floating_note > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+.hero_floating_note strong,
+.hero_floating_note small {
+  color: var(--color-text);
+  font-size: var(--font-xs);
+}
+.hero_floating_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-size: var(--font-lg);
+}
+
+@keyframes note-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero_floating_note,
+  .hero_image_frame {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Responsive styles */
+
+@media (max-width: 1300px) {
+  .hero_image {
+    object-fit: cover;
+    padding: 25px 0 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero_right {
+    height: auto;
+    max-width: 70%;
+    margin: 0 auto;
+  }
+  .hero_image_frame {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 5 / 6;
+  }
+}
+@media (max-width: 768px) {
+  .hero_image_frame {
+    border-width: 6px;
+  }
+  .hero_floating_note {
+    right: 8px;
+    bottom: 16px;
+    gap: 10px;
+    padding: 11px 15px;
+  }
+  .hero_floating_icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero_right {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero_right {
+    max-width: 90%;
+  }
+  .hero_floating_note {
+    right: 4px;
+    bottom: 12px;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 14px;
+  }
+  .hero_floating_note strong,
+  .hero_floating_note small {
+    font-size: 0.7rem;
+  }
+  .hero_floating_icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 280px) {
+  .hero_right {
+    max-width: 100%;
+  }
+
+  .hero_sticker {
+    display: none;
+  }
+  .hero_floating_note {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+    justify-content: center;
+    animation: none;
+    opacity: 1;
+  }
+}

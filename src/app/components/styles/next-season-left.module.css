@@ -1,0 +1,66 @@
+.next_season_left {
+  width: 50%;
+  position: relative;
+}
+
+.next_season_left img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.sale_image_label {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 10px 35px;
+  border-radius: 999px;
+  border: 2px solid var(--color-border-1);
+
+  background: var(--gradient-label);
+
+  color: var(--color-heading);
+  font-size: var(--font-xs);
+  font-weight: 700;
+}
+
+.sale_image_label span {
+  background: var(--font-gradient-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  overflow-wrap: break-word;
+}
+
+/*Responsive styles*/
+
+@media (max-width: 900px) {
+  .next_season_left {
+    width: 100%;
+    min-height: 450px;
+  }
+}
+@media screen and (max-width: 786px) {
+  .next_season_left {
+    min-height: 400px;
+  }
+}
+@media screen and (max-width: 500px) {
+  .next_season_left {
+    min-height: 300px;
+  }
+  .next_season_left img {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}
+@media screen and (max-width: 400px) {
+  .next_season_left {
+    min-height: 200px;
+  }
+
+  .next_season_left img {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}

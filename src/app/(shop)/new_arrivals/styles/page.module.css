@@ -1,0 +1,7 @@
+.new_arrivals {
+  padding: 25px 0 160px 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10rem;
+}

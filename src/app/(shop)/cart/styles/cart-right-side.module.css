@@ -1,0 +1,102 @@
+/* Cart right side*/
+.cartRightSide {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sync-error {
+  margin-top: 1rem;
+  color: var(--color-red-600);
+  font-size: var(--type-small);
+}
+.emptyCart {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 28px 0;
+  color: var(--color-text);
+  font-size: var(--font-sm);
+}
+.emptyCart p { margin: 0; }
+.emptyCart a { color: var(--color-cart); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cart right side head*/
+.cartHead_titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.cartHead_titles h1 {
+  color: var(--color-heading);
+  font-size: var(--font-lg);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.cartHead_titles p {
+  color: var(--color-text);
+  font-size: var(--font-sm);
+}
+.cartHead_titles p span {
+  font-weight: 600;
+  color: var(--color-heading);
+  opacity: 0.95;
+}
+
+/* Table heading*/
+.table_heading {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 0.8fr 0.9fr 0.8fr;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border-1);
+  padding-bottom: 12px;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .table_heading {
+    margin-top: 1.2rem;
+    grid-template-columns: minmax(150px, 1fr) 0.5fr 0.9fr 0.3fr;
+  }
+}
+.table_heading h4 {
+  color: var(--color-muted);
+  font-size: var(--type-small) !important;
+  font-weight: 500 !important;
+}
+
+/*Cart footer*/
+.cartFooter {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.2rem;
+}
+.cartFooter button {
+  all: unset;
+  padding: 4px 15px;
+  background: var(--gradient-button);
+  color: var(--color-button-text);
+  border-radius: 7px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.cartFooter button:hover {
+  background: var(--gradient-button-hover);
+}
+.cartFooter button:disabled { cursor: not-allowed; opacity: .5; }
+.cartFooter a {
+  padding: 5px 25px;
+  border-radius: 7px;
+  color: var(--color-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.cartFooter a:hover {
+  color: var(--color-cart);
+}

@@ -1,0 +1,12 @@
+.home {
+  margin: var(--margin-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 9.5rem;
+}
+
+@media (max-width: 550px) {
+  .home {
+    gap: 7.5rem;
+  }
+}
