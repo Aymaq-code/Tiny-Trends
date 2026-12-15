@@ -7,6 +7,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
@@ -21,7 +22,9 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 function isCartItem(value: unknown): value is CartItem {
   if (!value || typeof value !== "object") return false;
+
   const item = value as Partial<CartItem>;
+
   return (
     typeof item.id === "number" &&
     typeof item.name === "string" &&
@@ -35,6 +38,7 @@ function isCartItem(value: unknown): value is CartItem {
 
 function getCartSnapshot() {
   if (volatileSnapshot !== null) return volatileSnapshot;
+
   try {
     return window.localStorage.getItem(STORAGE_KEY) ?? EMPTY_CART;
   } catch {
@@ -51,8 +55,10 @@ function subscribeToCart(onStoreChange: () => void) {
     volatileSnapshot = null;
     onStoreChange();
   };
+
   window.addEventListener("storage", onStorageChange);
   window.addEventListener(CART_EVENT, onStoreChange);
+
   return () => {
     window.removeEventListener("storage", onStorageChange);
     window.removeEventListener(CART_EVENT, onStoreChange);
@@ -70,6 +76,7 @@ function parseCart(snapshot: string): CartItem[] {
 
 function writeCart(items: CartItem[]) {
   const snapshot = JSON.stringify(items);
+
   try {
     window.localStorage.setItem(STORAGE_KEY, snapshot);
     volatileSnapshot = null;
@@ -77,6 +84,7 @@ function writeCart(items: CartItem[]) {
     // Keep a session-only copy when browser storage is unavailable.
     volatileSnapshot = snapshot;
   }
+
   window.dispatchEvent(new Event(CART_EVENT));
 }
 
@@ -86,18 +94,52 @@ function updateCart(update: (items: CartItem[]) => CartItem[]) {
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
+
   const snapshot = useSyncExternalStore(
     subscribeToCart,
     getCartSnapshot,
     getServerCartSnapshot,
   );
+
   const items = useMemo(() => parseCart(snapshot), [snapshot]);
+
+  useEffect(() => {
+    const supabase = createClient();
+    let isActive = true;
+
+    // Clear any old browser cart when the page opens without a signed-in user.
+    void supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (isActive && !error && !data.session) {
+          writeCart([]);
+        }
+      })
+      .catch(() => {
+        // Keep the cart if the session check fails temporarily.
+      });
+
+    // Clear the browser cart immediately when the user signs out.
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        writeCart([]);
+      }
+    });
+
+    return () => {
+      isActive = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   const requireAuthentication = useCallback(
     async (nextPath: string) => {
       try {
         const supabase = createClient();
         const { data, error } = await supabase.auth.getSession();
+
         if (error) throw error;
         if (data.session?.user) return true;
       } catch (error) {
@@ -105,9 +147,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
 
       const safeNext =
-        nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : "/";
+        nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "/";
+
       router.push(`/login?next=${encodeURIComponent(safeNext)}`);
       return false;
     },
@@ -118,10 +159,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
     async (product: Product) => {
       if (!product.available) return;
       if (!(await requireAuthentication("/shop"))) return;
+
       const discount = Math.min(100, Math.max(0, product.discount ?? 0));
       const price = product.cost * (1 - discount / 100);
+
       updateCart((current) => {
         const existing = current.find((item) => item.id === product.id);
+
         if (existing) {
           return current.map((item) =>
             item.id === product.id
@@ -129,6 +173,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               : item,
           );
         }
+
         return [...current, { ...product, price, quantity: 1 }];
       });
     },
@@ -164,6 +209,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (total, item) => total + item.price * item.quantity,
     0,
   );
+
   const value = useMemo(
     () => ({
       items,
@@ -194,8 +240,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart() {
   const context = useContext(CartContext);
+
   if (!context) {
     throw new Error("useCart must be used within a CartProvider");
   }
+
   return context;
 }
