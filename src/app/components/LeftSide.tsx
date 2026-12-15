@@ -20,7 +20,7 @@ export default function LeftSide() {
         </div>
 
         <div className={styles.hero_actions}>
-          <LinkButton href="/hope">
+          <LinkButton href="/shop">
             Shop the collection
             <ArrowUpRight
               className={styles.arrow}
