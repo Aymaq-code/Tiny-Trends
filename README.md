@@ -10,25 +10,25 @@ A modern e-commerce storefront for children's clothing and accessories, built wi
 
 <!-- Add your screenshots here -->
 
-![Home page](/images/gitHub/home.png)
+![Home page](public/images/gitHub/home.png)
 
-![Shop page](/images/gitHub/shop.png)
+![Shop page](public/images/gitHub/shop.png)
 
-![NewArrival page](/images/gitHub/new-arrivals.png)
+![New arrivals page](public/images/gitHub/new-arrivals.png)
 
-![About page](/images/gitHub/about.png)
+![About page](public/images/gitHub/about.png)
 
-![Contac-us page](/images/gitHub/contact-us.png)
+![Contact us page](public/images/gitHub/contact-us.png)
 
-![Home hero](/images/gitHub/home-hero.png)
+![Home hero](public/images/gitHub/home-hero.png)
 
-![Carousel-1](/images/gitHub/car-1.png)
+![Carousel 1](public/images/gitHub/car-1.png)
 
-![Carousel-2](/images/gitHub/car-2.png)
+![Carousel 2](public/images/gitHub/car-2.png)
 
-![Categories card](/images/gitHub/home-categories.png)
+![Category cards](public/images/gitHub/home-categoreis.png)
 
-![Client comments]((/images/gitHub/home-cmments.png)
+![Client comments](public/images/gitHub/home-comments.png)
 
 ## Features
 
