@@ -33,7 +33,10 @@ export default function SignUpForm() {
         options: { emailRedirectTo: `${window.location.origin}/login` },
       });
       if (error) throw error;
-      if (data.session) router.push("/shop");
+      if (data.session) {
+        router.push("/shop");
+        router.refresh();
+      }
       else setSuccess("Your account is ready. Check your email for a confirmation link, then sign in.");
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred. Please try again.");

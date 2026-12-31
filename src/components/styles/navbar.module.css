@@ -42,7 +42,9 @@
     background-color var(--transition-fast),
     color var(--transition-normal);
 }
-.nav_links li a:hover {
+.nav_links li a:hover,
+.nav_links li a:focus-visible,
+.nav_links li a.nav_link_active {
   background: var(--color-cart);
   color: var(--color-white);
 }

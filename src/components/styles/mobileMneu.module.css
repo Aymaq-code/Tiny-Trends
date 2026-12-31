@@ -18,7 +18,7 @@
   visibility: hidden;
   pointer-events: none;
 
-  transform: translateX(30px);
+  transform: translateX(-30px);
 
   transition:
     opacity 0.35s ease,
@@ -37,18 +37,23 @@
 
 .menu ul li a {
   display: block;
-
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
   color: var(--color-heading);
   font-size: var(--font-sm);
   font-weight: 600;
 
   transition:
+    background-color var(--transition-fast),
     color var(--transition-fast),
     transform var(--transition-fast);
 }
 
-.menu ul li a:hover {
-  color: var(--color-cart);
+.menu ul li a:hover,
+.menu ul li a:focus-visible,
+.menu ul li a.menu_link_active {
+  background: var(--color-cart);
+  color: var(--color-white);
   transform: translateX(5px);
 }
 

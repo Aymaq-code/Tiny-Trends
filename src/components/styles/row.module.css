@@ -3,3 +3,9 @@
   align-items: center;
   gap: 1rem;
 }
+
+@media (max-width: 300px) {
+  .row {
+    gap: 0.25rem;
+  }
+}
